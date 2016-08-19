@@ -30,11 +30,12 @@ The following fields apply to all toolbox types.
 | importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
 | update  | '' | If 'never', this toolbox will be obtained when missing but not automatically updated. |
 | pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. |
-| toolboxRoot  | '' | If supplied, where to put this toolbox instead of the usual toolbox folder. |
+| subfolder  | '' | Optional folder inside the toolbox to be added to the Matlab path, instead of the whole toolbox. |
+| toolboxRoot  | '' | Optional local path, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
 
-# Git
+# git
 Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
 
 | Field  | Default | Interpretation |
@@ -52,8 +53,25 @@ The behavior is the same when obtaining or updating this type of toolbox -- just
 | url  | '' | Url where the file can be downloaded. |
 
 # local
+Toolboxes of type 'local' point to folders on the local file system.  These don't need to be obtained or updated, but they will be added to the Matlab path.
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| url  | '' | `file://` Url or local file path where the toolbox is located. |
 
 # installed
+Toolboxes of type 'installed' point to installed [Matlab toolboxes](http://www.mathworks.com/products/), for example "Image Processing Toolbox" or "Parallel Computing Toolbox".  These don't need to be obtained or updated, but they will be added to the Matlab path.
+
+You can use the Toolbox toolbox to select which installed Matlab toolboxes you want to use.  This is a nice way to communicate to others which Matlab toolboxes your code depends on.
+
+To make your deployments predictable, you can remove all installed Matlab toolboxes from the path when you deploy a configuration.  For example:
+```
+tbUse('sample-repo', 'reset', 'no-matlab');
+```
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| name  | '' | Name of a Matlab installed toolbox folder, like 'images'.  See `[toolboxdir()](http://www.mathworks.com/help/matlab/ref/toolboxdir.html)`. |
 
 # docker
 
