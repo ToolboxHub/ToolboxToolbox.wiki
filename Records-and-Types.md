@@ -24,4 +24,9 @@ The following fields apply to all toolbox types.
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| Name  | '' | Distinguishes the record from others |
+| name  | '' | Distinguishes the record from others. |
+| importance  | '' | If 'optional', allows this toolbox to fail to deploy without failing the whole deployment. |
+| pathPlacement  | '' | Distinguishes the record from others. |
+| toolboxRoot  | '' | Distinguishes the record from others. |
+| hook  | '' | Distinguishes the record from others. |
+| localHookTemplate  | '' | Distinguishes the record from others. |
