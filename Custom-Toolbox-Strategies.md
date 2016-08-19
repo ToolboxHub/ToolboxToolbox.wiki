@@ -20,6 +20,7 @@ The ToolboxToolbox will supply the following inputs.  You should use these to fi
 | toolboxPath | The specific subfolder where this toolbox should be saved. |
 
 You should return the following outputs to communicate with the ToolboxToolbox and users.
+
 | Output | Interpretation |
 | --- | --- |
 | command | An informal string indicating what you are trying to do, like "git clone" or similar. |
