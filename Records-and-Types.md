@@ -21,6 +21,7 @@ record =
 ```
 
 The following fields apply to all toolbox types.
+
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | Name  | '' | Distinguishes the record from others |
