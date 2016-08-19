@@ -52,16 +52,50 @@ The default behavior is to choose a folder inside the given `toolboxRoot`, based
 | obj | The object itself. |
 | toolboxRoot | The toolbox folder where all obtained toolboxes are located. |
 | record | A toolbox record struct.  See [[Toolbox-Records-and-Types]]. |
-| 'withSubfolder', withSubfolder | Optional parameter, whether the returned path should include the record's `subfolder` or not.  By default, the `subfolder` should be omitted. |
+| withSubfolder | Optional named parameter, whether the returned path should include the record's `subfolder` or not.  By default, the `subfolder` should be omitted. |
 
 | Output | Interpretation |
 | --- | --- |
 | toolboxPath | The specific subfolder where a toolbox should be saved. |
 | displayName | A human-readable name based on the record's `name` and `flavor` fields. |
 
-
 ## checkIfPresent()
+The `checkIfPresent()` determines whether a toolbox has already been obtained.
+```
+isPresent = checkIfPresent(obj, record, toolboxRoot, toolboxPath)
+```
+
+The default behavior is to check whether the given `toolboxPath` is a folder that exists and is not empty.
+
+| Input | Interpretation |
+| --- | --- |
+| obj | The object itself. |
+| record | A toolbox record struct.  See [[Toolbox-Records-and-Types]]. |
+| toolboxRoot | The toolbox folder where all obtained toolboxes are located. |
+| toolboxPath | The specific folder where this toolbox should be saved. |
+
+| Output | Interpretation |
+| --- | --- |
+| isPresent | Whether or not the toolbox has already been obtained. |
 
 ## addToPath()
+The `addToPath()` method adds the toolbox to the Matlab path.
+```
+toolboxPath = addToPath(obj, record, toolboxPath)
+```
+
+The default behavior is to use [`genpath()`](http://www.mathworks.com/help/matlab/ref/genpath.html) on the given `toolboxPath` and to add the resulting path values to the Matlab path using [`addpath()`](http://www.mathworks.com/help/matlab/ref/addpath.html).  Unnecessary folders like ".git" will be removed.  The toolbox will be added to the top or bottom of the Matlab path based on the record's `pathPlacement` field.  See [`tbAddToolboxPath()`](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbAddToolboxPath.m).
+
+| Input | Interpretation |
+| --- | --- |
+| obj | The object itself. |
+| record | A toolbox record struct.  See [[Toolbox-Records-and-Types]]. |
+| toolboxPath | The specific toolbox folder that should be added to the path. |
+
+| Output | Interpretation |
+| --- | --- |
+| toolboxPath | The specific toolbox folder that was added to the path. |
+
+
 # Using Your Custom Class
 Once you have written your custom strategy, you can refer to it from toolbox records using the name of the class.  See [Toolbox-Records-and-Types](https://github.com/ToolboxHub/ToolboxToolbox/wiki/Toolbox-Records-and-Types#custom-class-name).
