@@ -46,7 +46,10 @@ Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox (g
 # webget
 Toolboxes with type 'webget' use Matlab's [`websave()`](http://www.mathworks.com/help/matlab/ref/websave.html) function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
 
-The behavior is the same when obtaining or updating this type of toolbox -- just (re)download it.  To prevent extra downloads, use `'update', 'never'`.
+The behavior is the same when obtaining or updating this type of toolbox -- just (re)download it.  To prevent extra downloads, use 
+```
+tbToolboxRecord('update', 'never', ... )
+```
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
@@ -74,7 +77,29 @@ tbUse('sample-repo', 'reset', 'no-matlab');
 | name  | '' | Name of a Matlab installed toolbox folder, like 'images'.  See [`toolboxdir()`](http://www.mathworks.com/help/matlab/ref/toolboxdir.html). |
 
 # docker
+Toolboxes of type 'docker' point to [Docker](https://www.docker.com/) images on [DockerHub](https://hub.docker.com/).  These can be obtained and updated but won't be added to the Matlab path.
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| url  | '' | DockerHub path for the image, like "ninjaben/archiva-docker" or "ubuntu". |
+| flavor  | '' | The tag of the image, like "latest" or "16.04". |
 
 # include
+Toolbox records of type 'include' point to other toolbox configuration JSON files.  They are not themselves obtained, updated, or added to the Matlab path.
+
+Instead, the indicated files will be loaded with `tbReadConfig()`, so that records stored in the JSON can be deployed.  This allows toolbox configurations to build on each other without duplicating information.
+
+Records may indicate JSON files using the `url` field.  Alternatively, records my omit the `url`, in which case the ToolboxHub [ToolboxRegistry](https://github.com/ToolboxHub/ToolboxRegistry) will be searched for a configuration file based on the record's `name` field.
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| name  | '' | Name used to search the ToolboxRegistry for JSON. |
+| url  | '' | Optional Url or local file path where a JSON configuration file is located. |
 
 # Custom Class Name
+You can extend the ToolboxToolbox to support additional types of toolbox by writing a subclass of the `TbToolboxStrategy` class.  See [Custom Toolbox Strategies].
+
+To use your custom toolbox type, use the name of your class as the toolbox record type.  For example:
+```
+tbToolboxRecord('type', 'MyCustomToolboxStrategy', ... )
+```
