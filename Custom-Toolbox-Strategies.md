@@ -4,7 +4,7 @@ You can extend the ToolboxToolbox to support additional types of toolbox by impl
 # Mandatory Methods
 TbToolboxStrategy declares two abstract methods which your subclass must implement.
 
-## obtain
+## obtain()
 You must implement the `obtain()` method so that the toolbox is downloaded/located/cloned, etc., as appropriate.
 ```
 [command, status, message] = obtain(obj, record, toolboxRoot, toolboxPath);
@@ -28,7 +28,7 @@ You should return the following outputs to communicate with the ToolboxToolbox a
 | message | A string result or error message that resulted from the command. |
 
 
-## update
+## update()
 You must implement the `update()` method so that the toolbox is updated as appropriate.  The inputs and outputs are the same as for the `obtain()` method.
 ```
 [command, status, message] = update(obj, record, toolboxRoot, toolboxPath);
