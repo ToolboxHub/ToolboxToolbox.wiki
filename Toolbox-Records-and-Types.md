@@ -97,7 +97,7 @@ Records may indicate JSON files using the `url` field.  Alternatively, records m
 | url  | '' | Optional Url or local file path where a JSON configuration file is located. |
 
 # Custom Class Name
-You can extend the ToolboxToolbox to support additional types of toolbox by writing a subclass of the `TbToolboxStrategy` class.  See [Custom Toolbox Strategies].
+You can extend the ToolboxToolbox to support additional types of toolbox by writing a subclass of the `TbToolboxStrategy` class.  See [[Custom-Toolbox-Strategies]].
 
 To use your custom toolbox type, use the name of your class as the toolbox record type.  For example:
 ```
