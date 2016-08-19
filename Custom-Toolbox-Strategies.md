@@ -36,5 +36,32 @@ You must implement the `update()` method so that the toolbox is updated as appro
 
 When deploying a record, the ToolboxToolbox will decide whether to call `obtain()`, `update()`, or neither, depending on the result of the strategy's `checkIfPresent()` method and the value of the record's `update` field.
 
+# Optional Methods
+TbToolboxStrategy implements three methods which your subclass may choose to re-implement.
+
+## toolboxPath()
+The `toolboxPath()` method chooses the specific subfolder where a toolbox should be saved.
+```
+[toolboxPath, displayName] = toolboxPath(obj, toolboxRoot, record, varargin)
+```
+
+The default behavior is to choose a folder inside the given `toolboxRoot`, based on the `record`'s `name`, `flavor`, and `subfolder` fields.  See [`tbToolboxPath()`](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbToolboxPath.m).
+
+| Input | Interpretation |
+| --- | --- |
+| obj | The object itself. |
+| toolboxRoot | The toolbox folder where all obtained toolboxes are located. |
+| record | A toolbox record struct.  See [[Toolbox-Records-and-Types]]. |
+| 'withSubfolder', withSubfolder | Optional parameter, whether the returned path should include the record's `subfolder` or not.  By default, the `subfolder` should be omitted. |
+
+| Output | Interpretation |
+| --- | --- |
+| toolboxPath | The specific subfolder where a toolbox should be saved. |
+| displayName | A human-readable name based on the record's `name` and `flavor` fields. |
+
+
+## checkIfPresent()
+
+## addToPath()
 # Using Your Custom Class
 Once you have written your custom strategy, you can refer to it from toolbox records using the name of the class.  See [Toolbox-Records-and-Types](https://github.com/ToolboxHub/ToolboxToolbox/wiki/Toolbox-Records-and-Types#custom-class-name).
