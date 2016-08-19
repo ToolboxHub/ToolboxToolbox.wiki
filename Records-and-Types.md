@@ -33,7 +33,7 @@ The following fields apply to all toolbox types.
 | subfolder  | '' | Optional folder inside the toolbox to be added to the Matlab path, instead of the whole toolbox. |
 | toolboxRoot  | '' | Optional local path, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
-| localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
+| localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder.  These hooks will be run after deploying toolboxes. |
 
 # git
 Toolboxes with type **'git'** use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
