@@ -24,9 +24,9 @@ The following fields apply to all toolbox types.
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| name  | '' | Distinguishes the record from others. |
-| importance  | '' | If 'optional', allows this toolbox to fail to deploy without failing the whole deployment. |
-| pathPlacement  | '' | Distinguishes the record from others. |
-| toolboxRoot  | '' | Distinguishes the record from others. |
-| hook  | '' | Distinguishes the record from others. |
-| localHookTemplate  | '' | Distinguishes the record from others. |
+| name  | '' | Unique name for this toolbox. |
+| importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
+| pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. |
+| toolboxRoot  | '' | If supplied, where to put this toolbox instead of the usual toolbox folder. |
+| hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
+| localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
