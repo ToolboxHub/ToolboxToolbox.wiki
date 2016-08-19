@@ -32,3 +32,17 @@ The following fields apply to all toolbox types.
 | toolboxRoot  | '' | If supplied, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
+
+# 'git'
+
+# 'webget'
+
+# 'local'
+
+# 'installed'
+
+# 'docker'
+
+# 'include'
+
+# Custom Class Name
