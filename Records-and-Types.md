@@ -42,8 +42,14 @@ Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox (g
 | url  | '' | Url where the Git repository can be cloned. |
 | flavor  | '' | Optional Git branch, tag, or commit id to checkout after cloning, instead of master. |
 
-
 # webget
+Toolboxes with type 'webget' use Matlab's `[websave()](http://www.mathworks.com/help/matlab/ref/websave.html)` function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
+
+The behavior is the same when obtaining or updating this type of toolbox -- just (re)download it.  To prevent extra downloads, use `update`=`never`.
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| url  | '' | Url where the file can be downloaded. |
 
 # local
 
