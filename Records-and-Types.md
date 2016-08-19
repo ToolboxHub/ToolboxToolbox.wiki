@@ -85,7 +85,7 @@ Toolbox records with type **'docker'** point to [Docker](https://www.docker.com/
 | flavor  | '' | The tag of the image, like "latest" or "16.04". |
 
 # include
-Toolbox records records with type **'include'** point to other toolbox configuration JSON files.  They are not themselves obtained, updated, or added to the Matlab path.
+Toolbox records with type **'include'** point to other toolbox configuration JSON files.  They are not themselves obtained, updated, or added to the Matlab path.
 
 Instead, the indicated files will be loaded with `tbReadConfig()`, so that records stored in the JSON can be deployed.  This allows toolbox configurations to build on each other without duplicating information.
 
