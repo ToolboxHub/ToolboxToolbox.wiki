@@ -5,7 +5,9 @@ Each description contains a short explanation of the toolbox type, and the toolb
 # All Types
 In general, you declare toolbox records using the `tbToolboxRecord()` function.  You pass name-value pairs to the function to fill in record fields.  For example:
 ```
->> record = tbToolboxRecord('name', 'sample-repo', 'type', 'git', 'url', 'https://github.com/ToolboxHub/sample-repo.git')
+>> record = tbToolboxRecord('name', 'sample-repo', ...
+    'type', 'git', ...
+    'url', 'https://github.com/ToolboxHub/sample-repo.git')
 record = 
                flavor: ''
                  hook: ''
