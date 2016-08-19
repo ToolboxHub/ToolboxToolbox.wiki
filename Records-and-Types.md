@@ -71,7 +71,7 @@ tbUse('sample-repo', 'reset', 'no-matlab');
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| name  | '' | Name of a Matlab installed toolbox folder, like 'images'.  See `[toolboxdir()](http://www.mathworks.com/help/matlab/ref/toolboxdir.html)`. |
+| name  | '' | Name of a Matlab installed toolbox folder, like 'images'.  See [`toolboxdir()`](http://www.mathworks.com/help/matlab/ref/toolboxdir.html). |
 
 # docker
 
