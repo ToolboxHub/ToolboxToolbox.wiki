@@ -36,7 +36,7 @@ The following fields apply to all toolbox types.
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
 
 # git
-Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
+Toolboxes with type **'git'** use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox (g
 | flavor  | '' | Optional Git branch, tag, or commit id to checkout after cloning, instead of master. |
 
 # webget
-Toolboxes with type 'webget' use Matlab's [`websave()`](http://www.mathworks.com/help/matlab/ref/websave.html) function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
+Toolboxes with type **'webget'** use Matlab's [`websave()`](http://www.mathworks.com/help/matlab/ref/websave.html) function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
 
 The behavior is the same when obtaining or updating this type of toolbox -- just (re)download it.  To prevent extra downloads, use 
 ```
@@ -56,14 +56,14 @@ tbToolboxRecord('update', 'never', ... )
 | url  | '' | Url where the file can be downloaded. |
 
 # local
-Toolboxes of type 'local' point to folders on the local file system.  These don't need to be obtained or updated, but they will be added to the Matlab path.
+Toolboxes with type **'local'** point to folders on the local file system.  These don't need to be obtained or updated, but they will be added to the Matlab path.
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | url  | '' | `file://` Url or local file path where the toolbox is located. |
 
 # installed
-Toolboxes of type 'installed' point to installed [Matlab toolboxes](http://www.mathworks.com/products/), for example "Image Processing Toolbox" or "Parallel Computing Toolbox".  These don't need to be obtained or updated, but they will be added to the Matlab path.
+Toolboxes with type **'installed'** point to installed [Matlab toolboxes](http://www.mathworks.com/products/), for example "Image Processing Toolbox" or "Parallel Computing Toolbox".  These don't need to be obtained or updated, but they will be added to the Matlab path.
 
 You can use the Toolbox toolbox to select which installed Matlab toolboxes you want to use.  This is a nice way to communicate to others which Matlab toolboxes your code depends on.
 
@@ -77,7 +77,7 @@ tbUse('sample-repo', 'reset', 'no-matlab');
 | name  | '' | Name of a Matlab installed toolbox folder, like 'images'.  See [`toolboxdir()`](http://www.mathworks.com/help/matlab/ref/toolboxdir.html). |
 
 # docker
-Toolboxes of type 'docker' point to [Docker](https://www.docker.com/) images on [DockerHub](https://hub.docker.com/).  These can be obtained and updated but won't be added to the Matlab path.
+Toolboxes with type **'docker'** point to [Docker](https://www.docker.com/) images on [DockerHub](https://hub.docker.com/).  These can be obtained and updated but won't be added to the Matlab path.
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Toolboxes of type 'docker' point to [Docker](https://www.docker.com/) images on 
 | flavor  | '' | The tag of the image, like "latest" or "16.04". |
 
 # include
-Toolbox records of type 'include' point to other toolbox configuration JSON files.  They are not themselves obtained, updated, or added to the Matlab path.
+Toolbox records with type **'include'** point to other toolbox configuration JSON files.  They are not themselves obtained, updated, or added to the Matlab path.
 
 Instead, the indicated files will be loaded with `tbReadConfig()`, so that records stored in the JSON can be deployed.  This allows toolbox configurations to build on each other without duplicating information.
 
