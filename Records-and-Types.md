@@ -28,21 +28,23 @@ The following fields apply to all toolbox types.
 | --- | --- | --- |
 | name  | '' | Unique name for this toolbox. |
 | importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
+| update  | '' | If 'never',toolbox will be obtained when missing but not automatically updated. |
 | pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. |
 | toolboxRoot  | '' | If supplied, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder. |
 
-# 'git'
+# Git
+Toolboxes with type 'git' use [Git](https://git-scm.com/) to obtain a toolbox and keep it updated.
 
-# 'webget'
+# webget
 
-# 'local'
+# local
 
-# 'installed'
+# installed
 
-# 'docker'
+# docker
 
-# 'include'
+# include
 
 # Custom Class Name
