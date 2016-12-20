@@ -32,10 +32,10 @@ The following fields apply to all toolbox types.
 | importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
 | update  | '' | If 'never', this toolbox will be obtained when missing but not automatically updated. |
 | pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. |
-| subfolder  | '' | Optional folder inside the toolbox to be added to the Matlab path, instead of the whole toolbox. |
+| subfolder  | '' | Optional folder or cell array of folders within the toolbox to be added to the Matlab path, instead of the whole toolbox. |
 | toolboxRoot  | '' | Optional local path, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
-| localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder.  These hooks will be run after deploying toolboxes. |
+| localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder and run each time the toolbox is deployed. |
 
 # git
 Toolbox records with type **'git'** use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
@@ -44,6 +44,15 @@ Toolbox records with type **'git'** use [Git](https://git-scm.com/) to obtain a 
 | --- | --- | --- |
 | url  | '' | Url where the Git repository can be cloned. |
 | flavor  | '' | Optional Git branch, tag, or commit id to checkout after cloning, instead of master. |
+
+# svn
+Toolbox records with type **'svn'** use [Subversion](https://subversion.apache.org/) to obtain a toolbox (svn checkout) and keep it updated (svn update).
+
+| Field  | Default | Interpretation |
+| --- | --- | --- |
+| url  | '' | Url where the Svn repository can be checked out. |
+| flavor  | '' | Optional Svn revision to check out and update. |
+| subfolder  | '' | Optional subfolder to add to path, especially `trunk`, `branches`, etc.. |
 
 # webget
 Toolbox records with type **'webget'** use Matlab's [`websave()`](http://www.mathworks.com/help/matlab/ref/websave.html) function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
