@@ -36,7 +36,7 @@ The following fields apply to all toolbox types.
 | toolboxRoot  | '' | Optional local path, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder and run each time the toolbox is deployed. |
-| requirementHook  | '' | Name of a function that checks for system requirements that ToolboxToolbox can't deploy, such as native system libraries, and gives advice on how to get them.  Function must have signature `[status, result, advice] = foo()` |
+| requirementHook  | '' | Name of function that checks for system requirements that ToolboxToolbox can't deploy, such as native system libraries.  Function must have signature `[status, result, advice] = foo()`.  `advice` should be links and/or advice for obtaining the requirements if missing. |
 
 # git
 Toolbox records with type **'git'** use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
