@@ -120,7 +120,7 @@ Checking for native dependencies works by supplying the name of a function in th
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | name  | '' | Name of the system dependency or library, for example "openexr". |
-| hook  | '' | Name of a function to call to check for the dependency and return a message or throw an error. |
+| hook  | '' | Name of a function that checks for the dependency and returns a success message or throws an `error()`. |
 
 # Custom Class Name
 You can extend the ToolboxToolbox to support additional types of toolbox by writing a subclass of the `TbToolboxStrategy` class.  See [[Custom-Toolbox-Strategies]].
