@@ -108,7 +108,9 @@ Records may indicate JSON files using the `url` field.  Alternatively, records m
 | url  | '' | Optional Url or local file path where a JSON configuration file is located. |
 
 # native
-Toolbox records with type **'native'** check for native system dependencies, such as shared libraries that are installed by apt-get, homebrew, etc.  ToolboxToolbox can't actually install these dependencies, but it is still useful to declare and document these dependencies as part of the configuration struct/JSON.  It is also useful to "fail fast" and print a constructive message at deployment time, instead of waiting for an obscure error to crop up later on.
+Toolbox records with type **'native'** check for native system dependencies, such as shared libraries that are installed by apt-get, homebrew, etc.
+
+ToolboxToolbox can't actually install these dependencies, but it is useful to declare and document them as part of the toolbox configuration struct/JSON.  It is also useful to "fail fast" and print a constructive message at deployment time, instead of waiting for an obscure error to crop up later on.
 
 Checking for native dependencies works by supplying the name of a function in the toolbox record `hook` field.  This function should be added to the Matlab path by another toolbox record in the same configuration.  It must be safe to call this function multiple times without side-effects.  It must take no arguments.  It must behave like this:
  - check whether the native dependency is present, using appropriate calls to functions like `ispc()`, `ismac()`, `isunix()`, `system()`, etc.
