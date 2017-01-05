@@ -83,7 +83,7 @@ results = tbDeployToFolder(tempFolder, 'configPath', 'my-snapshot.json');
 
 This would deploy every toolbox in the snapshot to the chosen `tempFolder`.  When done with the snapshot, you could simply delete the `tempFolder` and go back to deploying your regular toolboxes.
 
-# Snapshots and LocalHooks
+# Snapshots and Local Hooks
 Some toolboxes in a snapshot will use a local hook -- either created by hand and put into the [localHookFolder](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/sampleStartup.m#L78), or created automatically from a template that was specified in a [toolbox record](https://github.com/ToolboxHub/ToolboxToolbox/wiki/Toolbox-Records-and-Types).
 
 By design, local hooks deal with local configuration, and live outside of code repositories.  This puts any existing local hooks out of reach for snapshot versioning.
