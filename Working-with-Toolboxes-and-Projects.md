@@ -12,6 +12,24 @@ Originally, ToolboxToolbox was focused on deploying shared toolboxes.  These are
  - deployed as one-liners with [tbUse()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbUse.m) or [tbDeployToolboxes()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbDeployToolboxes.m)
 
 ## Working with Toolboxes
+ToolboxToolbox aims to make it a one-liner to deploy shared toolboxes in Matlab.
+
+For example, this line will obtain or update a [sample repository](https://github.com/ToolboxHub/sample-repo) and add it to the Matlab path.
+```
+tbUse('sample-repo')
+```
+
+This slightly more practical example will deploy the sample repository along with the very handy [jsonlab](https://github.com/fangq/jsonlab) toolbox.  It will also reset the Matlab path to an absolute state, to make sure that there are no lurking path conflicts/shadows/etc..
+```
+tbUse({'sample-repo', 'jsonlab'}, 'reset', 'full')
+```
+
+It's also possible to create custom configurations and deploy them explicitly.  This take more than one line, but offers more control.  This example will deploy an alternate version of the sample repo, and get jsonlab from the Matlab Centreal File Exchange, instead of GitHub.
+```
+sampleRepo = tbToolboxRecord('name', 'sample-repo', 'flavor', 'v0.1', 'type', 'git', 'url', 'https://github.com/ToolboxHub/sample-repo.git');
+jsonlab = tbToolboxRecord('name', 'jsonlab-mcfe', 'type', 'webget', 'url', 'https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/33381/versions/22/download/zip');
+tbDeployToolboxes('config', [sampleRepo jsonlab]);
+```
 
 # Projects
 ToolboxToolbox also supports "projects", which are not "toolboxes" in the sense of being reusable components, but which still want to use ToolboxToolbox for dependency management and deployment.
