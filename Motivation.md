@@ -1,6 +1,6 @@
 Here is a rant/motivation about declarative dependency management, Matlab, and the ToolboxToolbox.
 
-Declarative dependency management tools are great.  They remove tedium and confusion from the process of wrangling dependencies, which helps keep projects healty developers productive.  There are lots of declarative dependency management tools out there.  For example:
+Declarative dependency management tools are great.  They remove tedium and confusion from the process of wrangling dependencies, which helps keep projects healthy developers productive.  There are lots of declarative dependency management tools out there.  For example:
  - [Maven](https://maven.apache.org/)
  - [Gradle](http://gradle.org/)
  - [Leiningen](http://leiningen.org/)
