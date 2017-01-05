@@ -78,7 +78,7 @@ This will deploy the snapshot along side your other toolboxes.  This might be wh
 You can deploy a snapshot to an alternative folder using `tbDeployToFolder()`.
 ```
 tempFolder = '~/my-temp-folder';
-results = tbDeployToolboxes(tempFolder, 'configPath', 'my-snapshot.json');
+results = tbDeployToFolder(tempFolder, 'configPath', 'my-snapshot.json');
 ```
 
 This would deploy every toolbox in the snapshot to the chosen `tempFolder`.  When done with the snapshot, you could simply delete the `tempFolder` and go back to deploying your regular toolboxes.
