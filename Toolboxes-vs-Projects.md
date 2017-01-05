@@ -1,6 +1,6 @@
 ToolboxToolbox supports two kinds of configuration: "toolboxes", which are shared with the world via the [ToolboxRegistry](https://github.com/ToolboxHub/ToolboxRegistry), and "projects", which are intended for smaller groups but which still take advantage of ToolboxToolbox for dependency management and deployment.
 
-This page is about the differences between toolboxes and projects, and how ToolboxToolbox is expected to support them.
+This page is about the differences between toolboxes and projects, and how ToolboxToolbox aims to support them.
 
 # Toolboxes
 Originally, ToolboxToolbox was focused on deploying shared toolboxes.  These are usually:
