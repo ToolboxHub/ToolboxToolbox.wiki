@@ -24,7 +24,7 @@ This slightly more practical example will deploy the sample repository along wit
 tbUse({'sample-repo', 'jsonlab'}, 'reset', 'full')
 ```
 
-It's also possible to create custom configurations and deploy them explicitly.  This take more than one line, but offers more control.  This example will deploy an alternate version of the sample repo, and get jsonlab from the Matlab Centreal File Exchange, instead of GitHub.
+It's also possible to create and deploy custom configurations.  This take more than one line, but offers more control.  This example will deploy an alternate version of the sample repository, and get jsonlab from the Matlab Centreal File Exchange, instead of GitHub.
 ```
 sampleRepo = tbToolboxRecord('name', 'sample-repo', 'flavor', 'v0.1', 'type', 'git', 'url', 'https://github.com/ToolboxHub/sample-repo.git');
 jsonlab = tbToolboxRecord('name', 'jsonlab-mcfe', 'type', 'webget', 'url', 'https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/33381/versions/22/download/zip');
