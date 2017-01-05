@@ -1,4 +1,4 @@
-ToolboxToolbox can create snapshots of existing deployments.  These are "version-pinned" configurations that record the detected version of each toolbox.  Snapshots should support deployments that need to be stable over time, for example when publishing results that used specific toolbox versions.
+ToolboxToolbox can create snapshots of existing deployments.  These are "version-pinned" configurations that record the current version of each toolbox.  Snapshots should support deployments that need to be stable over time, for example when publishing results that used specific toolbox versions.
 
 In addition to toolbox versions, a snapshot records extra information about the host system, such as the OS and Matlab versions.  Although ToolboxToolbox can't actually deploy OS and Matlab versions, this information may be useful for reference.
 
