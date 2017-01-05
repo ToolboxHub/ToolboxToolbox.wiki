@@ -82,3 +82,14 @@ results = tbDeployToFolder(tempFolder, 'configPath', 'my-snapshot.json');
 ```
 
 This would deploy every toolbox in the snapshot to the chosen `tempFolder`.  When done with the snapshot, you could simply delete the `tempFolder` and go back to deploying your regular toolboxes.
+
+# Snapshots and LocalHooks
+Some toolboxes in a snapshot will use a local hook -- either created by hand and put into the [localHookFolder](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/sampleStartup.m#L78), or created automatically from a template that was specified in a [toolbox record](https://github.com/ToolboxHub/ToolboxToolbox/wiki/Toolbox-Records-and-Types).
+
+By design, local hooks deal with local configuration, and live outside of code repositories.  This puts any existing local hooks out of reach for snapshot versioning.
+
+Here is the expected workflow for dealing with snapshots and local hooks:
+ - Toolboxes that need local configurations should include a local hook template file and specify the project-relative path to it in the `localHookFolder` field of the toolbox record.
+ - Local hook templates should behave reasonably by default and only require customization for special situations.  For example, local hooks should not expect the user to supply hard-coded paths before before they can deploy.  The hook should choose reasonable default paths based on functions like [tbLocateToolbox](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbLocateToolbox.m), [tbUserFolder](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbUserFolder.m), and [tempdir()](https://www.mathworks.com/help/matlab/ref/tempdir.html).
+ - When deploying snapshots, `tbDeployToFolder(snapshotFolder, ...)` will create a new `localHookFolder` in the given `snapshotFolder`.  This will contain the correctly versioned, default local hooks for toolboxes in the snapshot.
+ - In case the default local hooks require customization, you'll have to edit the hooks in the `snapshotFolder`, then re-deploy.
