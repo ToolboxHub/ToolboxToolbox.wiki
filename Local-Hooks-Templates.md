@@ -1,0 +1,58 @@
+Some toolboxes will require machine-specific configuration in order to run correctly.  For example, they may need to know the location where local data are stored, or where data can be obtained.  ToolboxToolbox provides a "local hook" mechanism allowing user-defined code to be executed just after a toolbox is deployed.
+
+# Local Hooks Folder
+When you install ToolboxToolbox, you can use [startup.m](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/sampleStartup.m#L82) to specify a folder where ToolboxToolbox should store local hook scripts.
+
+During deployments, ToolboxToolbox will check this folder for scripts that have the same name as the toolboxes being deployed.  If found, these scripts will be executed as part of the deployment.
+
+For a toolbox named "Foo", ToolboxToolbox will look for a local script with either of two names:
+ - `FooLocalHook.m`
+ - `Foo.m`
+
+You can create a local hook for any toolbox, and put arbitrary code in it.
+
+# Local Hook Templates
+Toolbox authors can write templates for local hooks, to make it easy for users to set up their toolboxes.  When ToolboxToolbox finds a template, it will automatically copy the template to the configured local hooks folder, and run it during deployments.  This may be sufficient for some toolboxes.  Or, the user may need customize the hook with local information and re-deploy.
+
+Toolbox authors should include local hook templates in their toolbox repositories.  They should use the `localHookTemplate` field of their toolbox record to point to the local hook template file.  This must be a relative path from the repository root to the template file.
+
+For example, a project Foo might have a `code` subfolder and a `configuration` subfolder:
+ - Foo
+   - code
+     - lots of stuff...
+   - configuration
+     - localHookTemplate.m
+
+The toolbox record for foo should declare its local hook template like this:
+`"localHookTemplate": "configuration/localHookTemplate.m"`
+
+# Writing Local Hook Templates
+Asking users for local configuration may be unavoidable.  But local hook templates should make a best effort to choose reasonable default values so that they can work for most users without modification, and only require customization in special situations.
+
+Here are some guidelines for writing local hook templates that can run without modification.
+
+## Reasonable Defaults
+Don't write hard-coded paths in local hooks, and don't expect users to fill in hard-coded paths before they can successfully deploy.  Instead, try to choose reasonable paths dynamically, based on local configurations.  The following utilities should help with choosing local paths dynamically:
+ - [tbLocateToolbox()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbLocateToolbox.m)
+ - [tbLocateProject()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbLocateProject.m)
+ - [tbLocateSelf()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbLocateSelf.m)
+ - [tbUserFolder()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbUserFolder.m)
+ - [tempdir()](https://www.mathworks.com/help/matlab/ref/tempdir.html).
+
+The same idea would go for other configurable values, not just file paths.  For example, if a toolbox requires credentials for a web service, it should start with some reasonable "guest" credentials.
+
+# Use Prefs
+When using utilities like the ones listed above, local hooks should use `[tbCurrentPrefs()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbCurrentPrefs.m)` to obtain the current working deployment preferences.  This allows the local hook to respond to respond to preferences and parameters being used for the current deployment, instead of always using default values.
+
+For example, a user might deploy a [[snapshots|Deployment-Snapshots]] configuration into a temporary folder instead of the usual toolboxes folder.  The local hook can detect this fact by obtaining the current working `prefs` struct and passing it to `tbLocateToolbox()`.
+
+Here's how this would look a local hook for the toolbox Foo:
+`FooLocalHook.m`
+```
+% where is Foo being deployed?
+prefs = tbCurrentPrefs();
+fooFolder = tbLocateToolbox('Foo', prefs);
+```
+The value of `fooFolder` would then be correct, whether Foo was being deployed to the usual toolbox folder, or some other folder.
+
+Without passing in the `prefs` struct, the local hook would never know about snapshots, and would only work for default deployments.
