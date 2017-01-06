@@ -1,4 +1,6 @@
-Some toolboxes will require machine-specific configuration in order to run correctly.  For example, they may need to know the location where local input data are stored, or where output data should be written.  ToolboxToolbox provides a "local hook" mechanism allowing user-defined code to be executed just after a toolbox is deployed.
+Some toolboxes will require machine-specific configuration in order to run correctly.  For example, they may need to know the location where local input data are stored, or where output data should be written.  
+
+To help users set up local configuration, ToolboxToolbox provides a "local hook" mechanism allowing user-defined code to be executed during toolbox deployment.
 
 # Local Hooks Folder
 When you install ToolboxToolbox, you can use [startup.m](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/sampleStartup.m#L82) to specify a folder where ToolboxToolbox should store local hook scripts.
