@@ -43,7 +43,7 @@ Or like this in JSON:
 ```
 
 # Writing Local Hook Templates
-Asking users for local configuration may be unavoidable.  But local hook templates should make a best effort to choose reasonable default values so that they can work for most users without modification, and only require customization in special situations.
+Local hook templates should make a best effort to choose reasonable default values so that they can run without modification, and work fine for most users.  They should require customization only in special situations.
 
 Here are some guidelines for writing local hook templates that can run without modification.
 
