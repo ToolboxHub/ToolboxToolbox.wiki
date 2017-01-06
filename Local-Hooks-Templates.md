@@ -7,7 +7,7 @@ When you install ToolboxToolbox, you can use [startup.m](https://github.com/Tool
 
 During deployments, ToolboxToolbox will check this folder for scripts that have the same name as the toolboxes being deployed.  If found, these scripts will be executed as part of the deployment.
 
-For a toolbox named "Foo", ToolboxToolbox will look for a local script with either of two names:
+For a toolbox named "Foo", ToolboxToolbox will look for a local hook script with either of two names:
  - `FooLocalHook.m`
  - `Foo.m`
 
