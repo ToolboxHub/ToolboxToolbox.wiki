@@ -31,7 +31,8 @@ For example, a project Foo might have a `code` subfolder and a `configuration` s
      - other stuff...
 
 The toolbox record for Foo should declare its local hook template like this:
-`"localHookTemplate": "configuration/localHookTemplate.m"`
+ - Matlab: `tbToolboxRecord('localHookTemplate', 'configuration/localHookTemplate.m', ...)`
+ - JSON: `"localHookTemplate": "configuration/localHookTemplate.m" ...`
 
 # Writing Local Hook Templates
 Asking users for local configuration may be unavoidable.  But local hook templates should make a best effort to choose reasonable default values so that they can work for most users without modification, and only require customization in special situations.
