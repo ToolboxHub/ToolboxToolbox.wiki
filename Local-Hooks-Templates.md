@@ -30,7 +30,7 @@ For example, a project Foo might have a `code` subfolder and a `configuration` s
      - `localHookTemplate.m`
      - other stuff...
 
-The toolbox record for foo should declare its local hook template like this:
+The toolbox record for Foo should declare its local hook template like this:
 `"localHookTemplate": "configuration/localHookTemplate.m"`
 
 # Writing Local Hook Templates
