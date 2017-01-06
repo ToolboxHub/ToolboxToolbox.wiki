@@ -43,7 +43,7 @@ Or like this in JSON:
 ```
 
 # Writing Local Hook Templates
-Local hook templates should make a best effort to choose reasonable default values so that they can run without modification, and work fine for most users.  They should require customization only in special situations.
+Local hook templates should make a best effort to choose reasonable default values so that they can run without modification, and work reasonably well for most users.  They should require customization only in special situations.
 
 Here are some guidelines for writing local hook templates that can run without modification.
 
@@ -57,7 +57,7 @@ Don't write hard-coded paths in local hooks, and don't expect users to fill in h
 
 The same idea would go for other configurable values, not just file paths.  For example, if a toolbox requires credentials for a web service, it should start with some reasonable "guest" credentials.
 
-# Use Prefs
+## Use Prefs
 When using utilities like the ones listed above, local hooks should use `[tbCurrentPrefs()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbCurrentPrefs.m)` to obtain the current working deployment preferences.  This allows the local hook to respond to respond to preferences and parameters being used for the current deployment, instead of always using default values.
 
 For example, a user might deploy a [[snapshots|Deployment-Snapshots]] configuration into a temporary folder instead of the usual toolboxes folder.  The local hook can detect this fact by obtaining the current working `prefs` struct and passing it to `tbLocateToolbox()`.
