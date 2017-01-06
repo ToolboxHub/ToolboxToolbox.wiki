@@ -23,11 +23,12 @@ Local hook templates should be located inside their respective toolbox repositor
 Toolbox records should use the `localHookTemplate` field to point to the local hook template file.  This must be a relative path from the repository root to the template file.
 
 For example, a project Foo might have a `code` subfolder and a `configuration` subfolder:
- - Foo
-   - code
+ - `Foo/`
+   - `code.`
      - lots of stuff...
-   - configuration
-     - localHookTemplate.m
+   - `configuration/`
+     - `localHookTemplate.m`
+     - other stuff...
 
 The toolbox record for foo should declare its local hook template like this:
 `"localHookTemplate": "configuration/localHookTemplate.m"`
