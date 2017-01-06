@@ -14,9 +14,13 @@ For a toolbox named "Foo", ToolboxToolbox will look for a local hook script with
 You can create a local hook for any toolbox, and put arbitrary code in it.
 
 # Local Hook Templates
-Toolbox authors can write templates for local hooks, to make it easy for users to set up their toolboxes.  When ToolboxToolbox finds a template, it will automatically copy the template to the configured local hooks folder, and run it during deployments.  This may be sufficient for some toolboxes.  Or, the user may need customize the hook with local information and re-deploy.
+Toolbox authors can write templates for local hooks, to make it easy for users to set up their toolboxes.  THis is a good way for authors to communicate to users what exactly they need to configure locally.
 
-Toolbox authors should include local hook templates in their toolbox repositories.  They should use the `localHookTemplate` field of their toolbox record to point to the local hook template file.  This must be a relative path from the repository root to the template file.
+When ToolboxToolbox finds a template as part of a toolbox, it will automatically copy the template to the configured local hooks folder and run it during deployments.  This may be sufficient for some toolboxes.  For others, the user may need customize the hook with local information and re-deploy in order for the toolbox to work.
+
+Local hook templates should be located inside their respective toolbox repositories.
+
+Toolbox records should use the `localHookTemplate` field to point to the local hook template file.  This must be a relative path from the repository root to the template file.
 
 For example, a project Foo might have a `code` subfolder and a `configuration` subfolder:
  - Foo
