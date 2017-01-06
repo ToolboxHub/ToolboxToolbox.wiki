@@ -88,6 +88,6 @@ Some toolboxes use a local hook for setting up preferences, like local file path
 
 So you might have local hooks that work well normally, with up-to-date toolboxes.  But these hooks might be incompatible with older toolbox versions of the same toolbox deployed from a snapshot.
 
-To deal with this, you can deploy snapshots using `tbDeployToFolder()`.  This will create a separate local hooks folder for just for the snapshot deployment and fill it with fresh local hooks based on the `localHookTemplate`s declared in the snapshot toolbox records.  These fresh hooks will be based on the correct toolbox versions, and they will not interfere with the local hooks that you use normally.
+To deal with this, you can deploy snapshots using `tbDeployToFolder()`.  This will create a separate local hooks folder, just for the snapshot deployment, and fill it with fresh local hooks based on the `localHookTemplate`s declared in the snapshot toolbox records.  These fresh hooks will be based on the correct toolbox versions, and they will not interfere with the local hooks that you use normally.
 
 In some cases you may have to edit the snapshot local hooks with local configuration, then re-deploy, before the snapshot will work.  But usually local hook templates should be expected to run without modification, and require customization only in special situations.  See [[Local Hooks Templates]] for more about writing local hook templates that can run without requiring customization.
