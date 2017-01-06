@@ -24,7 +24,7 @@ Toolbox records should use the `localHookTemplate` field to point to the local h
 
 For example, a project Foo might have a `code` subfolder and a `configuration` subfolder:
  - `Foo/`
-   - `code.`
+   - `code`
      - lots of stuff...
    - `configuration/`
      - `localHookTemplate.m`
