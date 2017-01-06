@@ -58,7 +58,7 @@ Don't write hard-coded paths in local hooks, and don't expect users to fill in h
 The same idea should apply to all configurable values, not just file paths.  For example, if a toolbox requires credentials for a web service, it should start with some reasonable "guest" credentials suitable for casual users.  Only power users should have to worry about special credentials.
 
 ## Use Prefs
-When using utilities like the ones listed above, local hooks should use `[tbCurrentPrefs()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbCurrentPrefs.m)` to obtain the current working deployment preferences.  This allows the local hook to respond to respond to preferences and parameters being used for the current deployment, instead of always using default values.
+When using utilities like the ones listed above, local hooks should use [tbCurrentPrefs()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbCurrentPrefs.m) to obtain the current working deployment preferences.  This allows the local hook to respond to respond to preferences and parameters being used for the current deployment, instead of always using default values.
 
 For example, a user might deploy a [[snapshots|Deployment-Snapshots]] configuration into a temporary folder instead of the usual toolboxes folder.  The local hook can detect this fact by obtaining the current working `prefs` struct and passing it to `tbLocateToolbox()`.
 
