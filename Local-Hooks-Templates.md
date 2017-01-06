@@ -55,7 +55,7 @@ Don't write hard-coded paths in local hooks, and don't expect users to fill in h
  - [tbUserFolder()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbUserFolder.m)
  - [tempdir()](https://www.mathworks.com/help/matlab/ref/tempdir.html).
 
-The same idea would go for other configurable values, not just file paths.  For example, if a toolbox requires credentials for a web service, it should start with some reasonable "guest" credentials.
+The same idea should apply to all configurable values, not just file paths.  For example, if a toolbox requires credentials for a web service, it should start with some reasonable "guest" credentials suitable for casual users.  Only power users should have to worry about special credentials.
 
 ## Use Prefs
 When using utilities like the ones listed above, local hooks should use `[tbCurrentPrefs()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/api/tbCurrentPrefs.m)` to obtain the current working deployment preferences.  This allows the local hook to respond to respond to preferences and parameters being used for the current deployment, instead of always using default values.
