@@ -31,6 +31,7 @@ The following fields apply to all toolbox types.
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | name  | '' | Unique name for this toolbox. |
+| type  | '' | What strategy to use for this toolbox, like `git`, `webget`, etc.  See below.|
 | importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
 | update  | '' | If 'never', this toolbox will be obtained when missing but not automatically updated. |
 | pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. If 'none', don't add to the Matlab path at all.|
