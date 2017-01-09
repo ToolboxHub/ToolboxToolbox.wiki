@@ -11,12 +11,14 @@ In general, you can declare toolbox records using the `tbToolboxRecord()` functi
     'url', 'https://github.com/ToolboxHub/sample-repo.git')
 
 record = 
+                extra: ''
                flavor: ''
                  hook: ''
            importance: ''
     localHookTemplate: ''
                  name: 'sample-repo'
         pathPlacement: 'append'
+      requirementHook: ''
             subfolder: ''
           toolboxRoot: ''
                  type: 'git'
@@ -31,12 +33,14 @@ The following fields apply to all toolbox types.
 | name  | '' | Unique name for this toolbox. |
 | importance  | '' | If 'optional', allows this toolbox to fail without failing the whole deployment. |
 | update  | '' | If 'never', this toolbox will be obtained when missing but not automatically updated. |
-| pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. |
+| pathPlacement  | 'append' | If 'append', add to the bottom of the Matlab path.  If 'prepend' add to the top. If 'none', don't add to the Matlab path at all.|
 | subfolder  | '' | Optional folder or cell array of folders within the toolbox to be added to the Matlab path, instead of the whole toolbox. |
 | toolboxRoot  | '' | Optional local path, where to put this toolbox instead of the usual toolbox folder. |
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder and run each time the toolbox is deployed. |
 | requirementHook  | '' | Name of function that checks for system requirements that ToolboxToolbox can't deploy, such as native system libraries.  Function must have signature `[status, result, advice] = foo()`.  `advice` should be links and/or advice for obtaining the requirements if missing. |
+| extra  | '' | Any additional data to keep with this record but ignore during deployments -- ie comments. |
+
 
 # git
 Toolbox records with type **'git'** use [Git](https://git-scm.com/) to obtain a toolbox (git clone) and keep it updated (git pull).
