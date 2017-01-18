@@ -108,6 +108,8 @@ Instead, the indicated files will be loaded with `tbReadConfig()`, so that recor
 
 Records may indicate JSON files using the `url` field.  Alternatively, records my omit the `url`, in which case the ToolboxHub [ToolboxRegistry](https://github.com/ToolboxHub/ToolboxRegistry) will be searched for a configuration file based on the record's `name` field.
 
+Either way, note that **'include'** records intended for locating JSON files, which may in turn contain any number of toolbox records.  The details of the included toolboxes, like their `type`s and `flavor`s, are left up to the JSON file.
+
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | name  | '' | Name used to search the ToolboxRegistry for JSON. |
