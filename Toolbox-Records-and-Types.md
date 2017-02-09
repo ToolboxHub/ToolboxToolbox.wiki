@@ -71,6 +71,7 @@ tbToolboxRecord('update', 'never', ... )
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | url  | '' | Url where the file can be downloaded. |
+| flavor  | '' | If `zip` file will be unzipped, regardless of file extension. |
 
 # local
 Toolbox records with type **'local'** point to folders on the local file system.  These don't need to be obtained or updated, but they will be added to the Matlab path.
