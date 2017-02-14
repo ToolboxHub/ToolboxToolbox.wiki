@@ -2,7 +2,7 @@ Some toolboxes will require machine-specific configuration in order to run corre
 
 To help users set up local configuration, ToolboxToolbox provides a "local hook" mechanism allowing user-defined code to be executed during toolbox deployment.
 
-# Local Hooks Folder
+# Finding and Running Local Hooks
 When you install ToolboxToolbox, you can use [startup.m](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/sampleStartup.m#L82) to specify a folder where ToolboxToolbox should store local hook scripts.
 
 During deployments, ToolboxToolbox will check this folder for scripts that have the same name as the toolboxes being deployed.  If found, these scripts will be executed as part of the deployment.
@@ -12,6 +12,13 @@ For a toolbox named "Foo", ToolboxToolbox will look for a local hook script with
  - `Foo.m`
 
 You can create a local hook for any toolbox, and put arbitrary code in it.
+
+# Hook Isolation
+ToolboxToolbox executes each hook in an isolated environment.  This is to prevent hard-to-debug errors that depend on the order of hook execution or other stateful things like variables in Matlab's base workspace or the value of `pwd()`.
+
+Specifically:
+ - Hooks are evaluated within a local function workspace, not in the base workspace.
+ - After each hook finishes executing, ToolboxToolbox changes back to the directory where it started.
 
 # Local Hook Templates
 Toolbox authors can write templates for local hooks, to make it easy for users to set up their toolboxes.  THis is a good way for authors to communicate to users what exactly they need to configure locally.
