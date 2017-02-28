@@ -63,6 +63,8 @@ Toolbox records with type **'svn'** use [Subversion](https://subversion.apache.o
 # webget
 Toolbox records with type **'webget'** use Matlab's [`websave()`](http://www.mathworks.com/help/matlab/ref/websave.html) function to download a file from the web.  If the file is a zip file, it will be expanded automatically.
 
+This strategy contains some special case code to handle the particular URLs that are currently provided by Matlab Central. These do not include the zip filename at the end; the code detects that it is a Matlab central URL and handles this by a few special case string manipulations.  This is probably a bit fragile, and subject to breaking next time Matlab changes the way they do things.  
+
 The behavior is the same when obtaining or updating this type of toolbox -- just (re)download it.  To prevent extra downloads, use 
 ```
 tbToolboxRecord('update', 'never', ... )
