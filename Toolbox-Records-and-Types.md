@@ -48,7 +48,7 @@ Toolbox records with type **'git'** use [Git](https://git-scm.com/) to obtain a 
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| url  | '' | Url where the Git repository can be cloned. |
+| url  | '' | Url where the Git repository can be cloned. Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 | flavor  | '' | Optional Git branch, tag, or commit id to checkout after cloning, instead of master. |
 
 # svn
@@ -56,7 +56,7 @@ Toolbox records with type **'svn'** use [Subversion](https://subversion.apache.o
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| url  | '' | Url where the Svn repository can be checked out. |
+| url  | '' | Url where the Svn repository can be checked out. Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 | flavor  | '' | Optional Svn revision to check out and update. |
 | subfolder  | '' | Optional subfolder to add to path, especially `trunk`, `branches`, etc.. |
 
@@ -72,7 +72,7 @@ tbToolboxRecord('update', 'never', ... )
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| url  | '' | Url where the file can be downloaded. |
+| url  | '' | Url where the file can be downloaded. Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 | flavor  | '' | If `zip` file will be unzipped, regardless of file extension. |
 
 # local
@@ -80,7 +80,7 @@ Toolbox records with type **'local'** point to folders on the local file system.
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| url  | '' | `file://` Url or local file path where the toolbox is located. |
+| url  | '' | `file://` Url or local file path where the toolbox is located. Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 
 # installed
 Toolboxes with type **'installed'** point to installed [Matlab toolboxes](http://www.mathworks.com/products/), for example "Image Processing Toolbox" or "Parallel Computing Toolbox".  These don't need to be obtained or updated, but they will be added to the Matlab path.
@@ -101,7 +101,7 @@ Toolbox records with type **'docker'** point to [Docker](https://www.docker.com/
 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
-| url  | '' | DockerHub path for the image, like "ninjaben/archiva-docker" or "ubuntu". |
+| url  | '' | DockerHub path for the image, like "ninjaben/archiva-docker" or "ubuntu". Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 | flavor  | '' | The tag of the image, like "latest" or "16.04". |
 
 # include
@@ -116,7 +116,7 @@ Note that **'include'** records are intended for locating JSON files, which may 
 | Field  | Default | Interpretation |
 | --- | --- | --- |
 | name  | '' | Name used to search the ToolboxRegistry for JSON. |
-| url  | '' | Optional Url or local file path where a JSON configuration file is located. |
+| url  | '' | Optional Url or local file path where a JSON configuration file is located. Can be a multi-OS url, see help text for routine tbProcessMultiOSUrl.|
 
 
 # Custom Class Name
