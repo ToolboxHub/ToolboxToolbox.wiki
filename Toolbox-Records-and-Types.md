@@ -40,6 +40,7 @@ The following fields apply to all toolbox types.
 | hook  | '' | Matlab command to `eval()` after deploying this toolbox. |
 | localHookTemplate  | '' | Path to script within the toolbox to copy to the user's local hook folder and run each time the toolbox is deployed. |
 | requirementHook  | '' | Name of function that checks for system requirements that ToolboxToolbox can't deploy, such as native system libraries.  Function must have signature `[status, result, advice] = foo()`.  `advice` should be links and/or advice for obtaining the requirements if missing. |
+| jave  | '' | Name(s) of jar files to add to dynamic java class path. Names are specified relative to the toolbox. |
 | extra  | '' | Any additional data to keep with this record but ignore during deployments -- ie comments. |
 
 
