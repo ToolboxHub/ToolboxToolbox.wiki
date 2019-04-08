@@ -21,6 +21,7 @@ record =
       requirementHook: ''
             subfolder: ''
           toolboxRoot: ''
+     toolboxSubfolder: ''
                  type: 'git'
                update: ''
                   url: 'https://github.com/ToolboxHub/sample-repo.git'
