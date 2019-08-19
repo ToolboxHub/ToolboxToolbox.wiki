@@ -20,6 +20,8 @@ Specifically:
  - Hooks are evaluated within a local function workspace, not in the base workspace.
  - After each hook finishes executing, ToolboxToolbox changes back to the directory where it started.
 
+Any command window output produced when a local hook is run is captured by default and placed in the message field of the corresponding toolbox record.  If instead you want to have the output go to the command window, set key 'printLocalHookOutput' to true. In this case, the message field of the record is set to the empty string.
+
 # Local Hook Templates
 Toolbox authors can write templates for local hooks, to make it easy for users to set up their toolboxes.  THis is a good way for authors to communicate to users what exactly they need to configure locally.
 
