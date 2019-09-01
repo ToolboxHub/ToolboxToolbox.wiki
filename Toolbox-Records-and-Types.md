@@ -18,6 +18,7 @@ record =
     localHookTemplate: ''
                  name: 'sample-repo'
         pathPlacement: 'append'
+ printLocalHookOutput: ''
       requirementHook: ''
             subfolder: ''
           toolboxRoot: ''
